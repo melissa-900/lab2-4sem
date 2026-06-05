@@ -1,0 +1,114 @@
+﻿@model IEnumerable<Lab2.Models.Appointment>
+
+@{
+    ViewData["Title"] = "Головна";
+}
+
+<div class="row mb-4 align-items-center">
+    <div class="col">
+        <h2 class="text-secondary fw-bold mb-0">
+            <i class="bi bi-calendar3 text-secondary me-2"></i>Журнал записів на прийом
+        </h2>
+        <p class="text-muted mb-0">Управління поточними візитами пацієнтів до лікарів</p>
+    </div>
+    <div class="col-auto">
+        <a asp-action="Upsert" class="btn btn-success shadow-sm">
+            <i class="bi bi-plus-circle me-2"></i>Створити новий запис
+        </a>
+    </div>
+</div>
+
+<div class="bg-white p-3 rounded-3 shadow-sm mb-4 border border-light">
+    <form asp-action="Index" method="get" class="row g-3 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label fw-bold text-muted small"><i class="bi bi-search me-1"></i>Пошук пацієнта</label>
+            <input type="text" name="searchPatientName" value="@ViewBag.CurrentSearch" class="form-control form-control-sm" placeholder="Введіть ПІБ пацієнта..." />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label fw-bold text-muted small"><i class="bi bi-funnel me-1"></i>Фільтр за лікарем</label>
+            <select name="filterDoctorId" class="form-select form-select-sm" asp-items="ViewBag.DoctorsList">
+                <option value="">-- Всі лікарі --</option>
+            </select>
+        </div>
+        <div class="col-md-4 d-flex gap-2">
+            <button type="submit" class="btn btn-primary btn-sm flex-grow-1">
+                <i class="bi bi-sliders me-1"></i> Застосувати
+            </button>
+            <a asp-action="Index" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-arrow-counterclockwise"></i> Скинути
+            </a>
+        </div>
+    </form>
+</div>
+
+<div class="card shadow-sm border-0 rounded-3">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark text-white">
+                    <tr>
+                        <th class="ps-4" style="width: 18%">Дата та час візиту</th>
+                        <th style="width: 32%">Медичний заклад та лікар</th>
+                        <th style="width: 25%">Пацієнт</th>
+                        <th style="width: 15%">Скарги / Примітки</th>
+                        <th class="text-center pe-4" style="width: 10%">Дії</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center py-5 text-muted">
+                                <i class="bi bi-inbox display-4 d-block mb-2"></i>
+                                Записів на прийом поки немає.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-4fw-semibold text-dark">
+                                    <i class="bi bi-clock text-primary me-2"></i>
+                                    @item.AppointmentDate?.ToString("dd.MM.yyyy HH:mm")
+                                </td>
+                                <td>
+                                    <div class="fw-bold text-primary">
+                                        <i class="bi bi-hospital me-1"></i>@item.Doctor.Hospital.Name
+                                    </div>
+                                    <div class="text-muted small">
+                                        @item.Doctor.FullName <span class="badge bg-secondary text-white ms-1">@item.Doctor.Specialization</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="fw-semibold">
+                                        <i class="bi bi-person text-secondary me-1"></i>@item.Patient.FullName
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="text-truncate d-inline-block" style="max-width: 200px;" title="@item.Notes">
+                                        @(string.IsNullOrEmpty(item.Notes) ? "—" : item.Notes)
+                                    </span>
+                                </td>
+                                <td class="text-center pe-4">
+                                    <div class="d-flex justify-content-center border-0">
+                                        <a asp-action="Upsert" asp-route-id="@item.Id" class="btn btn-outline-warning btn-sm rounded-2 shadow-sm me-2" title="Редагувати">
+                                            <i class="bi bi-pencil-square"></i> Редагувати
+                                        </a>
+
+                                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" onsubmit="return confirm('Ви впевнені, що хочете видалити цей запис?');" style="display:inline;">
+                                            <button type="submit" class="btn btn-outline-danger btn-sm rounded-2 shadow-sm" title="Видалити">
+                                                <i class="bi bi-trash3-fill"></i> Видалити
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

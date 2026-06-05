@@ -1,0 +1,18 @@
+﻿@model Lab2.Models.Hospital
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-0 shadow">
+            <div class="card-header text-white py-3 text-center" style="background-color:#0f766e;"><h4><i class="bi bi-hospital me-2"></i>Картка медичного закладу</h4></div>
+            <div class="card-body p-4">
+                <form asp-action="Upsert" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger small"></div>@if(Model.Id!=0){
+                    <input type="hidden" asp-for="Id" />
+                                        }
+                    <div class="mb-3"><label class="form-label fw-bold text-secondary">Назва клініки</label><input asp-for="Name" class="form-control" /><span asp-validation-for="Name" class="text-danger small"></span></div>
+                    <div class="mb-4"><label class="form-label fw-bold text-secondary">Юридична адреса</label><input asp-for="Address" class="form-control" /><span asp-validation-for="Address" class="text-danger small"></span></div>
+                    <div class="d-flex justify-content-between"><a asp-action="Index" class="btn btn-outline-secondary">Назад</a><button type="submit" class="btn text-white fw-bold px-4" style="background-color:#0f766e;">Зберегти</button></div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

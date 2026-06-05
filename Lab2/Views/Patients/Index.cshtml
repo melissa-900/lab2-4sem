@@ -1,0 +1,27 @@
+﻿@model IEnumerable<Lab2.Models.Patient>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0 text-secondary fw-bold"><i class="bi bi-people text-teal me-2"></i>Реєстр пацієнтів</h2>
+    <a asp-action="Upsert" class="btn btn-success"><i class="bi bi-plus-circle me-1"></i>Зареєструвати пацієнта</a>
+</div>
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="text-white" style="background-color: #0f766e;"><tr><th class="ps-4" style="width: 20%">ID Картки</th><th style="width: 60%">ПІБ Пацієнта</th><th class="text-center pe-4" style="width: 20%">Дії</th></tr></thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="ps-4 text-muted">#@item.Id</td>
+                        <td class="fw-bold text-dark">@item.FullName</td>
+                        <td class="text-center pe-4">
+                            <div class="d-flex justify-content-center">
+                                <a asp-action="Upsert" asp-route-id="@item.Id" class="btn btn-outline-warning btn-sm me-2"><i class="bi bi-pencil-square"></i></a>
+                                <form asp-action="Delete" asp-route-id="@item.Id" method="post" onsubmit="return confirm('Видалити медичну картку?');"><button type="submit" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash"></i></button></form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,88 @@
+﻿@model Lab2.Models.Appointment
+
+@{
+    bool isEdit = Model != null && Model.Id != 0;
+    ViewData["Title"] = isEdit ? "Редагування запису" : "Новий запис";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow border-0 rounded-3 my-4">
+            <div class="card-header @(isEdit ? "bg-warning text-dark" : "bg-success text-white") text-center py-3">
+                <h4 class="mb-0 fw-bold">
+                    <i class="bi @(isEdit ? "bi-pencil-square" : "bi-calendar-plus") me-2"></i>
+                    @(isEdit ? "Редагування запису на прийом" : "Реєстрація нового прийому")
+                </h4>
+            </div>
+            <div class="card-body p-4 bg-white">
+                <form asp-action="Upsert" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                    @if (isEdit)
+                    {
+                        <input type="hidden" asp-for="Id" />
+                    }
+
+                    <div class="mb-3">
+                        <label asp-for="DoctorId" class="form-label fw-bold text-secondary">
+                            <i class="bi bi-heart-pulse text-primary me-1"></i>Лікар та клініка
+                        </label>
+                        <select asp-for="DoctorId" class="form-select" asp-items="ViewBag.Doctors">
+                            <option value="" disabled selected>-- Оберіть лікаря --</option>
+                        </select>
+                        <div class="text-danger small mt-1">
+                            <span asp-validation-for="DoctorId" class="badge bg-danger-subtle text-danger p-2 w-100 text-start border border-danger-subtle rounded"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="PatientId" class="form-label fw-bold text-secondary">
+                            <i class="bi bi-person text-primary me-1"></i>Пацієнт
+                        </label>
+                        <select asp-for="PatientId" class="form-select" asp-items="ViewBag.Patients">
+                            <option value="" disabled selected>-- Оберіть пацієнта --</option>
+                        </select>
+                        <div class="text-danger small mt-1">
+                            <span asp-validation-for="PatientId" class="badge bg-danger-subtle text-danger p-2 w-100 text-start border border-danger-subtle rounded"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="AppointmentDate" class="form-label fw-bold text-secondary">
+                            <i class="bi bi-clock text-primary me-1"></i>Дата та час прийому
+                        </label>
+                        <input asp-for="AppointmentDate" class="form-control" type="datetime-local" />
+                        <div class="text-danger small mt-1">
+                            <span asp-validation-for="AppointmentDate" class="badge bg-danger-subtle text-danger p-2 w-100 text-start border border-danger-subtle rounded"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Notes" class="form-label fw-bold text-secondary">
+                            <i class="bi bi-journal-text text-primary me-1"></i>Скарги або додаткові примітки
+                        </label>
+                        <textarea asp-for="Notes" class="form-control" rows="3" placeholder="Опишіть симптоми..."></textarea>
+                        <span asp-validation-for="Notes" class="text-danger small"></span>
+                    </div>
+
+                    <hr class="text-muted my-4" />
+
+                    <div class="d-flex justify-content-between">
+                        <a asp-action="Index" class="btn btn-outline-secondary px-4">
+                            <i class="bi bi-arrow-left me-1"></i> Назад
+                        </a>
+                        <button type="submit" class="btn @(isEdit ? "btn-warning" : "btn-success") px-5 fw-bold shadow-sm">
+                            <i class="bi bi-check-circle me-1"></i> Зберегти
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
